@@ -1,0 +1,76 @@
+:root {
+  --ink: #14263d; --muted: #4a5b70; --line: #d9e1e9; --wash: #f4f7f9; --teal: #0d7f76; --blue: #1f56b3;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body {
+  margin: 0; color: var(--ink); background: #fff;
+  font: 1.0625rem/1.6 "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+a { color: var(--blue); text-underline-offset: .18em; }
+a:focus-visible, .scroll:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3 { line-height: 1.2; letter-spacing: -.012em; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 5vw, 2.9rem); font-weight: 650; }
+h2 { font-size: 1.55rem; font-weight: 650; }
+h3 { font-size: 1.12rem; font-weight: 650; }
+p { margin: .7rem 0; max-width: 68ch; }
+img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+figure { margin: 1.6rem 0; }
+figcaption, .note { color: var(--muted); font-size: .95rem; margin-top: .5rem; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 2; }
+
+.top { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .2rem 1.5rem;
+  padding-top: .8rem; padding-bottom: .8rem; }
+.name { font-weight: 650; color: var(--ink); text-decoration: none; }
+nav ul { display: flex; flex-wrap: wrap; gap: .1rem 1.15rem; list-style: none; margin: 0; padding: 0; }
+nav a { color: var(--muted); text-decoration: none; font-size: .98rem; padding: .2rem 0; display: inline-block; }
+nav a:hover { color: var(--teal); text-decoration: underline; }
+
+.intro { padding-top: 4rem; padding-bottom: 3.2rem; }
+.intro p { font-size: 1.2rem; color: var(--muted); max-width: 58ch; margin: 1rem 0 1.6rem; }
+.button { display: inline-block; background: var(--teal); color: #fff; text-decoration: none; font-weight: 600;
+  padding: .6rem 1.1rem; border-radius: 6px; margin-right: 1rem; }
+.button:hover { background: #0a6a62; }
+section { border-top: 1px solid var(--line); padding: 3rem 0; }
+.split { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 1.5rem 3rem; }
+.split > div > :first-child { margin-top: 0; }
+.project { background: var(--wash); }
+.project .grid { display: grid; grid-template-columns: 5fr 7fr; gap: 2.5rem; align-items: center; margin-top: 1.4rem; }
+
+.entry { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: .2rem 1.5rem; padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line); }
+.entry:first-child { padding-top: 0; }
+.entry:last-child { border-bottom: 0; padding-bottom: 0; }
+.entry time, .entry .when { color: var(--muted); font-size: .98rem; }
+.entry p { margin: .3rem 0 0; }
+dl { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: .8rem 1.5rem; margin: 0; }
+dt { font-weight: 650; }
+dd { margin: 0; }
+
+table { border-collapse: collapse; width: 100%; margin: 1.2rem 0; }
+th, td { text-align: left; padding: .5rem .8rem .5rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; }
+article h2 { margin-top: 2.8rem; }
+article h3 { margin-top: 1.4rem; }
+article .entry h3 { margin-top: 0; }
+article .entry p { margin-top: 0; }
+article .intro { padding-left: 0; padding-right: 0; }
+article li { max-width: 66ch; margin: .35rem 0; }
+article .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.diagram svg { width: 100%; min-width: 640px; height: auto; }
+footer { border-top: 1px solid var(--line); color: var(--muted); padding: 1.6rem 0 2.5rem; font-size: .95rem; }
+
+@media (max-width: 760px) {
+  html { scroll-padding-top: 7rem; }
+  .intro { padding-top: 2.4rem; padding-bottom: 2.4rem; }
+  section { padding: 2.2rem 0; }
+  .split, .project .grid, .entry, dl, article .pair { grid-template-columns: minmax(0, 1fr); }
+  .split { gap: 1rem; }
+  dl { gap: .1rem; } dd { margin-bottom: .9rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print { .top, .button { display: none; } section { padding: 1rem 0; break-inside: avoid; } }

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LabTrace case study | Coby Velasquez</title>
+<meta name="description" content="How LabTrace manages 10,500 synthetic laboratory inventory records with a staged import process, stock reconciliation, change history and statistical reporting.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LabTrace: laboratory inventory and traceability">
+<meta property="og:description" content="Case study with design decisions, measured performance and limitations.">
+<meta name="theme-color" content="#14263d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="name" href="index.html">Coby Velasquez</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="#problem">Problem</a></li><li><a href="#design">Design</a></li>
+    <li><a href="#database">Database</a></li><li><a href="#results">Results</a></li>
+    <li><a href="#limitations">Limitations</a></li><li><a href="#contributions">Who did what</a></li>
+  </ul></nav>
+</div></header>
+<main id="main"><article class="wrap">
+<div class="intro">
+  <h1>LabTrace: laboratory inventory and traceability</h1>
+  <p>A web application for finding laboratory items, checking stock against physical counts, and
+  seeing every change made to a record.</p>
+  <p class="note">Python, SQLite, SQL, pandas, Plotly, Streamlit and pytest. All records are synthetic.</p>
+  <p class="note">I defined the project. Claude Code, an AI coding assistant, wrote the code and tests.
+  <a href="#contributions">Who did what</a></p>
+</div>
+<img src="images/dashboard.webp" width="1440" height="1000" alt="LabTrace dashboard with inventory totals, monthly movements, a discrepancy control chart and items needing attention">
+
+<h2 id="problem">The problem</h2>
+<p>A record says a bottle holds 10 mL. Someone checks the shelf and finds 8 mL. A useful system has to
+show the difference, record why it happened, and keep the old value. If it stores only the newest
+number, nobody can tell what was believed when the item was used.</p>
+<h3>Objectives</h3>
+<ul>
+  <li>Keep each change and its history together, so neither can be saved without the other.</li>
+  <li>Stop bad import data before it reaches inventory, without throwing it away.</li>
+  <li>Measure how often counts disagree with records, and whether that rate is changing.</li>
+</ul>
+
+<h2 id="design">Design decisions</h2>
+<div class="entry"><h3>Staged imports</h3><div><p>Uploaded rows are saved exactly as received, checked, and
+copied to inventory only when they pass. A person can correct a rejected row, and the original values stay
+on file.</p></div></div>
+<div class="entry"><h3>One transaction</h3><div><p>Updating a record, adjusting its stock ledger and writing its
+history succeed or fail together. A test breaks the history step on purpose and confirms that nothing was
+saved.</p></div></div>
+<div class="entry"><h3>Calculate, don't store</h3><div><p>Discrepancies and expired status come from other columns.
+Storing them would let them become wrong.</p></div></div>
+<div class="entry"><h3>Rules in the database</h3><div><p>Foreign keys, unique codes, valid dates and non-negative
+quantities are enforced by SQLite as well as by the application.</p></div></div>
+<figure><img src="images/quality.webp" width="1440" height="1000" loading="lazy" alt="Data quality page with a CSV upload, a Pareto chart of import problems and a list of rows needing correction">
+<figcaption>The import staging area. Each rejected row says what is wrong with it.</figcaption></figure>
+
+<h2 id="database">Database</h2>
+<p>Nine related tables, plus one for settings. Arrows run from a record to the records that depend on it.</p>
+<div class="scroll diagram" tabindex="0" role="region" aria-label="Database diagram, scrollable"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 388" role="img" aria-label="Database diagram. Inventory items belong to a storage location and have movements, counts and change events. Counts have reviews. Import batches contain rows, rows have issues, and accepted rows become inventory items." font-family="Source Sans 3, Segoe UI, sans-serif"><defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 8 4 0 8z" fill="#6b7b8f"/></marker></defs><rect width="790" height="388" fill="#fff"/><path d="M210 69H300" fill="none" stroke="#6b7b8f" stroke-width="1.5" marker-end="url(#a)"/><path d="M490 69H580" fill="none" stroke="#6b7b8f" stroke-width="1.5" marker-end="url(#a)"/><path d="M530 69V159H580" fill="none" stroke="#6b7b8f" stroke-width="1.5" marker-end="url(#a)"/><path d="M675 188V220" fill="none" stroke="#6b7b8f" stroke-width="1.5" marker-end="url(#a)"/><path d="M395 98V220" fill="none" stroke="#6b7b8f" stroke-width="1.5" marker-end="url(#a)"/><path d="M210 339H300" fill="none" stroke="#6b7b8f" stroke-width="1.5" marker-end="url(#a)"/><path d="M490 339H580" fill="none" stroke="#6b7b8f" stroke-width="1.5" marker-end="url(#a)"/><path d="M300 325H250V84H300" fill="none" stroke="#6b7b8f" stroke-width="1.5" marker-end="url(#a)"/><text x="255" y="62" text-anchor="middle" font-size="12" fill="#4a5b70">stores</text><text x="228" y="205" text-anchor="middle" font-size="12" fill="#4a5b70">accepted</text><rect x="20" y="40" width="190" height="58" rx="6" fill="#f4f7f9" stroke="#b9c5d1"/><text x="32" y="65" font-size="15" font-weight="600" fill="#14263d">storage_locations</text><text x="32" y="84" font-size="12.5" fill="#4a5b70">code, type, capacity</text><rect x="300" y="40" width="190" height="58" rx="6" fill="#14263d" stroke="#14263d"/><text x="312" y="65" font-size="15" font-weight="600" fill="#fff">inventory_items</text><text x="312" y="84" font-size="12.5" fill="#d3dde7">one row per record</text><rect x="580" y="40" width="190" height="58" rx="6" fill="#f4f7f9" stroke="#b9c5d1"/><text x="592" y="65" font-size="15" font-weight="600" fill="#14263d">stock_movements</text><text x="592" y="84" font-size="12.5" fill="#4a5b70">signed quantity ledger</text><rect x="580" y="130" width="190" height="58" rx="6" fill="#f4f7f9" stroke="#b9c5d1"/><text x="592" y="155" font-size="15" font-weight="600" fill="#14263d">stock_counts</text><text x="592" y="174" font-size="12.5" fill="#4a5b70">expected and counted</text><rect x="580" y="220" width="190" height="58" rx="6" fill="#f4f7f9" stroke="#b9c5d1"/><text x="592" y="245" font-size="15" font-weight="600" fill="#14263d">discrepancy_reviews</text><text x="592" y="264" font-size="12.5" fill="#4a5b70">status, cause, explanation</text><rect x="300" y="220" width="190" height="58" rx="6" fill="#f4f7f9" stroke="#b9c5d1"/><text x="312" y="245" font-size="15" font-weight="600" fill="#14263d">change_events</text><text x="312" y="264" font-size="12.5" fill="#4a5b70">append-only history</text><rect x="20" y="310" width="190" height="58" rx="6" fill="#f4f7f9" stroke="#b9c5d1"/><text x="32" y="335" font-size="15" font-weight="600" fill="#14263d">import_batches</text><text x="32" y="354" font-size="12.5" fill="#4a5b70">one per uploaded file</text><rect x="300" y="310" width="190" height="58" rx="6" fill="#f4f7f9" stroke="#b9c5d1"/><text x="312" y="335" font-size="15" font-weight="600" fill="#14263d">import_rows</text><text x="312" y="354" font-size="12.5" fill="#4a5b70">raw and corrected values</text><rect x="580" y="310" width="190" height="58" rx="6" fill="#f4f7f9" stroke="#b9c5d1"/><text x="592" y="335" font-size="15" font-weight="600" fill="#14263d">data_issues</text><text x="592" y="354" font-size="12.5" fill="#4a5b70">problems found</text></svg></div>
+
+<h2 id="statistics">Statistics</h2>
+<p>The analytics page uses standard statistical methods and states the assumptions behind them.</p>
+<ul>
+  <li>A control chart (p-chart) shows whether the monthly discrepancy rate moves more than chance would explain.</li>
+  <li>Discrepancy rates come with 95% Wilson intervals, and a chi-square test compares storage types.</li>
+  <li>Mean, median and standard deviation are shown together, because a few large differences pull the mean up.</li>
+</ul>
+<p>The synthetic data gives every item the same chance of a discrepancy. Any difference
+the analysis finds between groups is therefore chance, which makes the data a check on the method.</p>
+<figure><img src="images/analytics.webp" width="1440" height="1000" loading="lazy" alt="Analytics page with a control chart of the monthly discrepancy rate and its 95 percent interval">
+<figcaption>Count accuracy over 12 months, with 3-sigma limits for each month's sample size.</figcaption></figure>
+
+<h2 id="results">Measured results</h2>
+<p>Measured on one Windows computer with 10,500 inventory records, 40,780 stock movements, 14,331 counts
+and 58,518 change events. Times are the median of 30 runs, without the time to draw the page.</p>
+<div class="scroll"><table>
+<tr><th scope="col">Operation</th><th scope="col" class="n">Median time</th></tr>
+<tr><td>Search and load the first page</td><td class="n">3.1 ms</td></tr>
+<tr><td>Dashboard totals</td><td class="n">8.6 ms</td></tr>
+<tr><td>Save a quantity change with its history</td><td class="n">33.9 ms</td></tr>
+<tr><td>Check all active records for problems</td><td class="n">24.8 ms</td></tr>
+<tr><td>Discrepancy statistics for 12 months</td><td class="n">79.0 ms</td></tr>
+<tr><td>Export every record to CSV</td><td class="n">89.3 ms</td></tr>
+</table></div>
+<p>All 110 automated tests pass. They cover 94% of the statements in the core package, including
+rollback, foreign keys, duplicate codes, imports, statistics and each page of the interface. A separate
+script used the application in Chrome from upload to export.</p>
+
+<h2 id="limitations">Limitations</h2>
+<ul>
+  <li>The names in the change history are demonstration identities, not logins, and there are no permissions.</li>
+  <li>The application only adds to the history, but someone with the database file could alter it.</li>
+  <li>SQLite suits one computer or a small demonstration, not a busy multi-user laboratory.</li>
+  <li>This is educational software. It is not validated and makes no claim of compliance with GMP, FDA,
+  HIPAA or 21 CFR Part 11 requirements.</li>
+</ul>
+
+<h2>Lessons from the build</h2>
+<ul>
+  <li>Synthetic data needs checking too. The first version squeezed a new item's whole history into a few
+  days, which made recent activity look like rapid growth.</li>
+  <li>A count can go out of date. If stock moves after a count, applying that count would overwrite newer
+  information, so the application refuses and asks for a new one.</li>
+  <li>Passing tests did not catch clipped chart labels. Looking at the rendered pages did.</li>
+</ul>
+
+<h2>What could come next</h2>
+<p>Real user accounts with roles, a server database such as PostgreSQL for several people at once, and
+barcode scanning for counts.</p>
+
+<h2 id="contributions">Who did what</h2>
+<p><strong>My part:</strong> I chose the problem and set the goals, scope, required features and limits. Those
+limits include synthetic data only, a recorded reason for every change, and no compliance claims.</p>
+<p><strong>The AI's part:</strong> Claude Code, an AI coding assistant, designed the database and wrote the
+application, the tests, the documentation and this case study. It also ran the tests and measurements.</p>
+<p>I did not write the code myself. I am a beginner programmer, and this project is my study material for
+Python, SQL and database design.</p>
+<p><a href="index.html#projects">Back to projects</a></p>
+</article></main>
+<footer><div class="wrap">Coby Velasquez. Claude Code, an AI assistant, wrote this site from my requirements.</div></footer>
+</body>
+</html>
