@@ -2,27 +2,52 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LabTrace case study | Coby Velasquez</title>
-<meta name="description" content="How LabTrace manages 10,500 synthetic laboratory inventory records with a staged import process, stock reconciliation, change history and statistical reporting.">
+<title>LabTrace case study: laboratory inventory | Coby Velasquez</title>
+<meta name="description" content="How LabTrace manages 10,500 synthetic laboratory records with staged imports, stock reconciliation, change history and statistics, and what it cannot do.">
+<link rel="canonical" href="https://cobean33.github.io/labtrace.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="LabTrace: laboratory inventory and traceability">
-<meta property="og:description" content="Case study with design decisions, measured performance and limitations.">
+<meta property="og:url" content="https://cobean33.github.io/labtrace.html">
+<meta property="og:title" content="LabTrace case study: laboratory inventory | Coby Velasquez">
+<meta property="og:description" content="How LabTrace manages 10,500 synthetic laboratory records with staged imports, stock reconciliation, change history and statistics, and what it cannot do.">
+<meta property="og:image" content="https://cobean33.github.io/images/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The record says 10 mL. The shelf says 8. Coby Velasquez, LabTrace case study.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14263d">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<script src="theme.js"></script>
+<script src="site.js" defer></script>
 </head>
 <body>
+<svg hidden xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+<symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.500a8.500 8.500 0 0 1 0 17z" class="fill"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V5M5.500 11.500 12 5l6.500 6.500"/></symbol>
+</defs></svg>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="name" href="index.html">Coby Velasquez</a>
-  <nav aria-label="Main"><ul>
-    <li><a href="#problem">Problem</a></li><li><a href="#design">Design</a></li>
-    <li><a href="#database">Database</a></li><li><a href="#results">Results</a></li>
-    <li><a href="#limitations">Limitations</a></li><li><a href="#contributions">Who did what</a></li>
-  </ul></nav>
-</div></header>
-<main id="main"><article class="wrap">
+  <nav id="menu" aria-label="Main"><ul><li><a href="#problem">Problem</a></li><li><a href="#design">Design</a></li><li><a href="#database">Database</a></li><li><a href="#results">Results</a></li><li><a href="#limitations">Limitations</a></li><li><a href="#contributions">Who did what</a></li><li class="small-only"><a href="index.html#contact">Contact</a></li></ul></nav>
+  <div class="tools">
+    <button type="button" class="tool needs-js" data-search aria-label="Search this site" title="Search"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-search"/></svg></button>
+    <button type="button" class="tool needs-js" data-theme-toggle aria-label="Dark mode" aria-pressed="false" title="Dark mode"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-theme"/></svg></button>
+    <a class="quiet" href="index.html#contact">Contact</a>
+    <button type="button" class="tool menu needs-js" aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-menu"/></svg></button>
+  </div>
+</div><progress class="reading needs-js" max="100" value="0" aria-label="Reading progress"></progress></header>
+<main id="main" tabindex="-1">
+<article class="wrap">
 <div class="intro">
   <h1>LabTrace: laboratory inventory and traceability</h1>
   <p>A web application for finding laboratory items, checking stock against physical counts, and
@@ -30,13 +55,18 @@
   <p class="note">Python, SQLite, SQL, pandas, Plotly, Streamlit and pytest. All records are synthetic.</p>
   <p class="note">I defined the project. Claude Code, an AI coding assistant, wrote the code and tests.
   <a href="#contributions">Who did what</a></p>
+  <p class="note"><a href="https://github.com/cobean33/labtrace" rel="noopener">Read the source on GitHub</a></p>
 </div>
-<img src="images/dashboard.webp" width="1440" height="1000" alt="LabTrace dashboard with inventory totals, monthly movements, a discrepancy control chart and items needing attention">
+<picture><source media="(max-width: 560px)" srcset="images/dashboard-mobile.webp" width="390" height="844">
+<img src="images/dashboard.webp" srcset="images/dashboard-720.webp 720w, images/dashboard.webp 1440w" sizes="(max-width: 760px) 100vw, 1032px" width="1440" height="1000" decoding="async" alt="LabTrace dashboard with inventory totals, monthly movements, a discrepancy control chart and items needing attention"></picture>
 
 <h2 id="problem">The problem</h2>
 <p>A record says a bottle holds 10 mL. Someone checks the shelf and finds 8 mL. A useful system has to
 show the difference, record why it happened, and keep the old value. If it stores only the newest
 number, nobody can tell what was believed when the item was used.</p>
+<figure><picture><source media="(max-width: 560px)" srcset="images/reconciliation-mobile.webp" width="390" height="844">
+<img src="images/reconciliation.webp" srcset="images/reconciliation-720.webp 720w, images/reconciliation.webp 1440w" sizes="(max-width: 760px) 100vw, 1032px" width="1440" height="1000" loading="lazy" decoding="async" alt="Stock reconciliation page comparing expected and counted quantities, with the causes found in review"></picture>
+<figcaption>Expected against counted stock, and the causes recorded for the differences.</figcaption></figure>
 <h3>Objectives</h3>
 <ul>
   <li>Keep each change and its history together, so neither can be saved without the other.</li>
@@ -55,7 +85,8 @@ saved.</p></div></div>
 Storing them would let them become wrong.</p></div></div>
 <div class="entry"><h3>Rules in the database</h3><div><p>Foreign keys, unique codes, valid dates and non-negative
 quantities are enforced by SQLite as well as by the application.</p></div></div>
-<figure><img src="images/quality.webp" width="1440" height="1000" loading="lazy" alt="Data quality page with a CSV upload, a Pareto chart of import problems and a list of rows needing correction">
+<figure><picture><source media="(max-width: 560px)" srcset="images/quality-mobile.webp" width="390" height="844">
+<img src="images/quality.webp" srcset="images/quality-720.webp 720w, images/quality.webp 1440w" sizes="(max-width: 760px) 100vw, 1032px" width="1440" height="1000" loading="lazy" decoding="async" alt="Data quality page with a CSV upload, a Pareto chart of import problems and a list of rows needing correction"></picture>
 <figcaption>The import staging area. Each rejected row says what is wrong with it.</figcaption></figure>
 
 <h2 id="database">Database</h2>
@@ -71,7 +102,8 @@ quantities are enforced by SQLite as well as by the application.</p></div></div>
 </ul>
 <p>The synthetic data gives every item the same chance of a discrepancy. Any difference
 the analysis finds between groups is therefore chance, which makes the data a check on the method.</p>
-<figure><img src="images/analytics.webp" width="1440" height="1000" loading="lazy" alt="Analytics page with a control chart of the monthly discrepancy rate and its 95 percent interval">
+<figure><picture><source media="(max-width: 560px)" srcset="images/analytics-mobile.webp" width="390" height="844">
+<img src="images/analytics.webp" srcset="images/analytics-720.webp 720w, images/analytics.webp 1440w" sizes="(max-width: 760px) 100vw, 1032px" width="1440" height="1000" loading="lazy" decoding="async" alt="Analytics page with a control chart of the monthly discrepancy rate and its 95 percent interval"></picture>
 <figcaption>Count accuracy over 12 months, with 3-sigma limits for each month's sample size.</figcaption></figure>
 
 <h2 id="results">Measured results</h2>
@@ -113,14 +145,45 @@ script used the application in Chrome from upload to export.</p>
 barcode scanning for counts.</p>
 
 <h2 id="contributions">Who did what</h2>
-<p><strong>My part:</strong> I chose the problem and set the goals, scope, required features and limits. Those
-limits include synthetic data only, a recorded reason for every change, and no compliance claims.</p>
+<p><strong>My part:</strong> I wrote the specification: the goals, scope, required features and limits, such as
+using synthetic data only and making no compliance claims.</p>
 <p><strong>The AI's part:</strong> Claude Code, an AI coding assistant, designed the database and wrote the
 application, the tests, the documentation and this case study. It also ran the tests and measurements.</p>
 <p>I did not write the code myself. I am a beginner programmer, and this project is my study material for
 Python, SQL and database design.</p>
-<p><a href="index.html#projects">Back to projects</a></p>
-</article></main>
-<footer><div class="wrap">Coby Velasquez. Claude Code, an AI assistant, wrote this site from my requirements.</div></footer>
+<h2 id="run">Run it yourself</h2>
+<p>You need Windows, Git and Python 3.14. The first start creates the synthetic data.</p>
+<div class="code"><pre id="run-code" tabindex="0"><code>git clone https://github.com/cobean33/labtrace.git
+cd labtrace
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py</code></pre>
+<button type="button" class="quiet needs-js" data-copy="#run-code"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-copy"/></svg><span>Copy commands</span></button></div>
+</article>
+</main>
+<footer><div class="wrap foot">
+  <p>Claude Code, an AI assistant, wrote this site from Coby Velasquez's requirements.<br>
+  Updated <time datetime="2026-12-22">December 22, 2026</time></p>
+  <ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li>
+  <li><a href="https://github.com/cobean33/labtrace" rel="noopener">LabTrace source</a></li></ul>
+</div></footer>
+<a class="to-top" href="#main" aria-label="Back to top" hidden><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-up"/></svg></a>
+<dialog id="search" aria-labelledby="search-title">
+  <div class="dialog-head"><h2 id="search-title">Search</h2>
+  <button type="button" class="tool" data-close aria-label="Close search"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-close"/></svg></button></div>
+  <label for="q">Find a topic on this site</label>
+  <input id="q" type="search" autocomplete="off" maxlength="60" placeholder="For example, control chart">
+  <p id="search-status" role="status"></p><ul id="search-results"></ul>
+</dialog>
+<dialog id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+  <h2 id="confirm-title"></h2><p id="confirm-text"></p>
+  <div class="actions"><button type="button" class="button" data-yes></button>
+  <button type="button" class="quiet" data-close>Go back</button></div>
+</dialog>
+<aside id="notice" class="notice" aria-label="Privacy notice" hidden>
+  <p>This site sets no cookies and does not track you. It only remembers your display choices on this
+  device. <a href="privacy.html">Privacy details</a></p>
+  <button type="button" class="quiet">OK</button>
+</aside>
 </body>
 </html>

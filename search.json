@@ -1,0 +1,152 @@
+[
+{
+"title": "The record says 10 mL. The shelf says 8.",
+"url": "index.html",
+"text": "I'm Coby Velasquez, a Molecular and Cell Biology student at UC San Diego who works part-time in a clinical laboratory. I direct AI-assisted software projects about closing that gap. See the LabTrace case study Example count, invented for illustration Item Buffer solution Expected 10.0 mL Counted 8.0 mL Difference −2.0 mL Cause Unrecorded use Old value Kept in history"
+},
+{
+"title": "LabTrace: laboratory inventory and traceability",
+"url": "index.html#projects",
+"text": "LabTrace answers three questions about any item in a laboratory: what it is, where it is, and what changed, when and why. It manages 10,500 synthetic records, checks imported files before they reach the database, compares recorded stock with physical counts, and analyzes the differences. Python, SQLite, pandas, Plotly, Streamlit. I defined the goals, scope and required features. An AI coding assistant, Claude Code, wrote the code and tests. Who did what"
+},
+{
+"title": "About",
+"url": "index.html#about",
+"text": "I transferred to UC San Diego from Mt. San Antonio College, where I was on the Dean's List and was vice president of the Chemistry Club. I expect to graduate in June 2028. I'm interested in the point where laboratory work meets data: whether a record matches what is on the shelf, how an error is found, and what software can do about it. My interests include pharmaceuticals, biotechnology, laboratory automation, data analytics, scientific software, computational biology and healthcare technology."
+},
+{
+"title": "Experience",
+"url": "index.html#experience",
+"text": "Dec 2026 to present Aliquoter, Precision Diagnostics Part-time role in a clinical laboratory in San Diego. Oct 2026 to present Vice President, GHC, UC San Diego Serve on the executive board and help plan fundraising and a humanitarian emergency supply initiative. Jul 2023 to Sep 2026 Barista Trainer and Coffee Master, Starbucks Trained and onboarded more than 15 employees, and independently led daily operations during management transitions. 2024 to 2026 Vice President, Chemistry Club, Mt. San Antonio College Helped organize laboratory tours for a club of about 30 members. 2024 to 2026 Freshman Orientation Peer Leader, Mt. San Antonio College Served for three consecutive semesters. 2024 to 2026 Volunteer, Inland Valley Hope Partners"
+},
+{
+"title": "Technical skills",
+"url": "index.html#skills",
+"text": "Laboratory From academic laboratory courses: micropipetting, centrifugation, PCR, gel electrophoresis, cell culture, microscopy, titration, sterile technique, solutions and dilutions, laboratory safety. Data analysis College statistics. Spreadsheet analysis in chemistry courses: averages, standard deviations, percent error and interpretation. Software Beginner. Directing an AI coding assistant from written requirements. Now learning Python, SQL and database design, with LabTrace as study material."
+},
+{
+"title": "Education",
+"url": "index.html#education",
+"text": "2026 to 2028 University of California San Diego B.S. Molecular and Cell Biology, expected June 2028 2024 to 2026 Mt. San Antonio College Transfer pathway in life sciences and chemistry. Dean's List."
+},
+{
+"title": "Questions",
+"url": "index.html#faq",
+"text": "Did you write the code yourself? No. I defined the goals, scope and required features, and Claude Code wrote the code and tests. I am a beginner programmer, and LabTrace is what I study from. Is any of the laboratory data real? No. Code generates every record. Nothing comes from an employer, a patient or a real laboratory. Could a laboratory use LabTrace? Not as it is. It has no logins or permissions and has not been validated. It demonstrates the ideas."
+},
+{
+"title": "Contact",
+"url": "index.html#contact",
+"text": "I am looking for a Summer 2027 internship, June 14 to September 17, anywhere in the United States. This form prepares a message on GitHub, where you can review it before posting. You need a GitHub account, and the message will be public , so leave out anything private."
+},
+{
+"title": "LabTrace: laboratory inventory and traceability",
+"url": "labtrace.html",
+"text": "A web application for finding laboratory items, checking stock against physical counts, and seeing every change made to a record. Python, SQLite, SQL, pandas, Plotly, Streamlit and pytest. All records are synthetic. I defined the project. Claude Code, an AI coding assistant, wrote the code and tests. Who did what Read the source on GitHub"
+},
+{
+"title": "The problem",
+"url": "labtrace.html#problem",
+"text": "A record says a bottle holds 10 mL. Someone checks the shelf and finds 8 mL. A useful system has to show the difference, record why it happened, and keep the old value. If it stores only the newest number, nobody can tell what was believed when the item was used. Expected against counted stock, and the causes recorded for the differences. Objectives Keep each change and its history together, so neither can be saved without the other. Stop bad import data before it reaches inventory, without throwing it away. Measure how often counts disagree with records, and whether that rate is changing."
+},
+{
+"title": "Design decisions",
+"url": "labtrace.html#design",
+"text": "Staged imports Uploaded rows are saved exactly as received, checked, and copied to inventory only when they pass. A person can correct a rejected row, and the original values stay on file. One transaction Updating a record, adjusting its stock ledger and writing its history succeed or fail together. A test breaks the history step on purpose and confirms that nothing was saved. Calculate, don't store Discrepancies and expired status come from other columns. Storing them would let them become wrong. Rules in the database Foreign keys, unique codes, valid dates and non-negative quantities are enforced by SQLite as well as by the application. The import staging area. Each rejected row says what is wrong with it."
+},
+{
+"title": "Database",
+"url": "labtrace.html#database",
+"text": "Nine related tables, plus one for settings. Arrows run from a record to the records that depend on it."
+},
+{
+"title": "Statistics",
+"url": "labtrace.html#statistics",
+"text": "The analytics page uses standard statistical methods and states the assumptions behind them. A control chart (p-chart) shows whether the monthly discrepancy rate moves more than chance would explain. Discrepancy rates come with 95% Wilson intervals, and a chi-square test compares storage types. Mean, median and standard deviation are shown together, because a few large differences pull the mean up. The synthetic data gives every item the same chance of a discrepancy. Any difference the analysis finds between groups is therefore chance, which makes the data a check on the method. Count accuracy over 12 months, with 3-sigma limits for each month's sample size."
+},
+{
+"title": "Measured results",
+"url": "labtrace.html#results",
+"text": "Measured on one Windows computer with 10,500 inventory records, 40,780 stock movements, 14,331 counts and 58,518 change events. Times are the median of 30 runs, without the time to draw the page. Operation Median time Search and load the first page 3.1 ms Dashboard totals 8.6 ms Save a quantity change with its history 33.9 ms Check all active records for problems 24.8 ms Discrepancy statistics for 12 months 79.0 ms Export every record to CSV 89.3 ms All 110 automated tests pass. They cover 94% of the statements in the core package, including rollback, foreign keys, duplicate codes, imports, statistics and each page of the interface. A separate script used the application in Chrome from upload to export."
+},
+{
+"title": "Limitations",
+"url": "labtrace.html#limitations",
+"text": "The names in the change history are demonstration identities, not logins, and there are no permissions. The application only adds to the history, but someone with the database file could alter it. SQLite suits one computer or a small demonstration, not a busy multi-user laboratory. This is educational software. It is not validated and makes no claim of compliance with GMP, FDA, HIPAA or 21 CFR Part 11 requirements."
+},
+{
+"title": "Lessons from the build",
+"url": "labtrace.html#limitations",
+"text": "Synthetic data needs checking too. The first version squeezed a new item's whole history into a few days, which made recent activity look like rapid growth. A count can go out of date. If stock moves after a count, applying that count would overwrite newer information, so the application refuses and asks for a new one. Passing tests did not catch clipped chart labels. Looking at the rendered pages did."
+},
+{
+"title": "What could come next",
+"url": "labtrace.html#limitations",
+"text": "Real user accounts with roles, a server database such as PostgreSQL for several people at once, and barcode scanning for counts."
+},
+{
+"title": "Who did what",
+"url": "labtrace.html#contributions",
+"text": "My part: I wrote the specification: the goals, scope, required features and limits, such as using synthetic data only and making no compliance claims. The AI's part: Claude Code, an AI coding assistant, designed the database and wrote the application, the tests, the documentation and this case study. It also ran the tests and measurements. I did not write the code myself. I am a beginner programmer, and this project is my study material for Python, SQL and database design."
+},
+{
+"title": "Run it yourself",
+"url": "labtrace.html#run",
+"text": "You need Windows, Git and Python 3.14. The first start creates the synthetic data. git clone https://github.com/cobean33/labtrace.git cd labtrace python -m venv .venv .\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt .\\.venv\\Scripts\\python.exe -m streamlit run app.py Copy commands"
+},
+{
+"title": "Privacy",
+"url": "privacy.html",
+"text": "Updated December 22, 2026 This site has no cookies, analytics, advertising, accounts or database. I receive no information about you unless you send me a message on GitHub."
+},
+{
+"title": "What stays on your device",
+"url": "privacy.html",
+"text": "Your light or dark choice, and whether you closed the privacy notice. Your browser keeps these until you clear this site's data. If the link you followed carries a utm_source label, such as \"resume\", your browser remembers it until you close the tab. It is added to a contact message as \"Found via\", where you can see and delete it."
+},
+{
+"title": "Contact messages",
+"url": "privacy.html",
+"text": "The form sends nothing to this site. It opens GitHub with your text filled in, and GitHub receives that text when the page opens. If you post it, the message and your GitHub username are public."
+},
+{
+"title": "Hosting",
+"url": "privacy.html",
+"text": "GitHub Pages hosts this site and logs visitors' IP addresses for security. See the GitHub privacy statement ."
+},
+{
+"title": "Questions",
+"url": "privacy.html",
+"text": "Use the contact form . Remember that its messages are public."
+},
+{
+"title": "Terms of use",
+"url": "terms.html",
+"text": "Updated December 22, 2026 This is a personal portfolio. You are welcome to read it, link to it and quote it with credit."
+},
+{
+"title": "LabTrace is a demonstration",
+"url": "terms.html",
+"text": "LabTrace is educational software with synthetic data. It is not validated. Do not use it for clinical, manufacturing, safety or regulatory decisions, and do not enter real laboratory or patient data."
+},
+{
+"title": "No warranty",
+"url": "terms.html",
+"text": "The site and LabTrace are provided as they are. I try to keep them accurate, but I do not guarantee that they are complete, available or free of errors."
+},
+{
+"title": "Names and links",
+"url": "terms.html",
+"text": "Company, school and product names belong to their owners and do not imply endorsement. I am not responsible for other websites linked from here."
+},
+{
+"title": "Fonts",
+"url": "terms.html",
+"text": "Atkinson Hyperlegible Next and Mono are used under the SIL Open Font License ."
+},
+{
+"title": "Changes",
+"url": "terms.html",
+"text": "I may update these terms. The date at the top shows the latest version."
+}
+]
