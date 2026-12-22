@@ -3,14 +3,16 @@
 Read this before changing the site. Update it when a decision changes.
 
 ## Idea
-The headline states the problem LabTrace studies: the record and the shelf disagree. The table beside it shows one
-invented count with its difference, cause and history.
+The first screen says who Coby is and what Coby wants, then gives one real finding and the chart behind it. A visitor
+who reads nothing else still learns something true about laboratory quality.
 
 ## Rules
 - One filled button per view, for the main action. Everything else uses the quiet outlined style.
 - Real product screenshots only. No stock photos, invented testimonials, logos or numbers.
 - No gradients, scroll animations, emoji or rows of matching cards.
-- Say who did what. The code was written by an AI assistant from Coby's specification.
+- Never overstate anyone's role, skills or results.
+- Real, sourced data for findings. Generated data is always labeled.
+- Charts use gray for context and the accent color for the finding. Each has a table or data file behind it.
 - No email address, phone number or street address.
 
 ## Type and color
@@ -32,7 +34,9 @@ confused, which suits labels and lot numbers. Mono is for measured values and co
 - GitHub Pages cannot set response headers, so clickjacking protection (`frame-ancestors`) is not available.
 
 ## Reference sites
-None chosen yet. Add links here with a note on what to borrow from each.
+- https://eugeneyan.com: who I am in one sentence, then dated work
+- https://brittanychiang.com: role stated directly under the name
+- https://pudding.cool: a question answered with real data, and the size of the dataset stated
 
 ## Before every publish
 1. `python tools/check.py` rebuilds search and checks links, alt text, metadata and private data.

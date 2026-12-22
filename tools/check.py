@@ -5,11 +5,12 @@
 import json
 import re
 import sys
+from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
-PAGES = ["index.html", "labtrace.html", "privacy.html", "terms.html", "404.html"]
+PAGES = ["index.html", "recalls.html", "labtrace.html", "privacy.html", "terms.html", "404.html"]
 SKIP = {"script", "style", "svg", "noscript", "form"}
 VOID = {"img", "meta", "link", "br", "input", "source", "hr"}
 
@@ -86,6 +87,21 @@ for file in ROOT.rglob("*"):
     if file.suffix in {".html", ".js", ".css", ".json", ".md", ".txt", ".xml", ".svg"} and ".git" not in file.parts:
         if hit := PRIVATE.search(file.read_text(encoding="utf-8")):
             problems.append(f"{file.name}: possible private data: {hit[0]}")
+
+# The published recall numbers must match the data.
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(ROOT / "analysis"))
+import recalls  # noqa: E402
+
+rows, _ = recalls.load()
+updated = json.loads((ROOT / "data" / "source.json").read_text())["fda_last_updated"]
+result = recalls.analyze(rows, date.fromisoformat(updated))
+software = next(cause for cause in result["causes"] if cause[0] == "Software")
+for name in ("index.html", "recalls.html"):
+    text = (ROOT / name).read_text(encoding="utf-8")
+    for number in (f"{result['events']:,}", f"{result['known']:,}", f"<b>{100 * software[1] / result['known']:.0f}%</b>"):
+        if number not in text:
+            problems.append(f"{name}: {number} is in the data but not on the page")
 
 index = [{key: " ".join(value.split()) for key, value in entry.items()}
          for name in PAGES[:-1] for entry in pages[name].entries]

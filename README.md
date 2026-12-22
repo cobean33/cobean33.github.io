@@ -1,7 +1,7 @@
 # Portfolio website
 
 Coby Velasquez's personal site. Static HTML and CSS with no build step.
-Claude Code, an AI assistant, wrote it from Coby's requirements.
+It includes an analysis of public FDA recall records: code in `analysis/`, data in `data/`.
 
 Preview from this folder, then open http://localhost:8600:
 

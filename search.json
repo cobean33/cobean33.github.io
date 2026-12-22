@@ -1,18 +1,13 @@
 [
 {
-"title": "The record says 10 mL. The shelf says 8.",
+"title": "Software is behind one in five laboratory test recalls.",
 "url": "index.html",
-"text": "I'm Coby Velasquez, a Molecular and Cell Biology student at UC San Diego who works part-time in a clinical laboratory. I direct AI-assisted software projects about closing that gap. See the LabTrace case study Example count, invented for illustration Item Buffer solution Expected 10.0 mL Counted 8.0 mL Difference −2.0 mL Cause Unrecorded use Old value Kept in history"
+"text": "That is what 1,858 real FDA recall events show, among those with an identified cause. I work part-time in a clinical laboratory, and I study how laboratory errors happen and how they are caught. Read the recall analysis Identified causes of laboratory test recalls, 2015 to September 2026 Materials and components 29% Software 21% Manufacturing process 20% Device design 13% Labeling and packaging 11% People and use 3% No FDA authorization 3% Source: openFDA device recalls, 1,193 events with an identified cause."
 },
 {
 "title": "LabTrace: laboratory inventory and traceability",
 "url": "index.html#projects",
-"text": "LabTrace answers three questions about any item in a laboratory: what it is, where it is, and what changed, when and why. It manages 10,500 synthetic records, checks imported files before they reach the database, compares recorded stock with physical counts, and analyzes the differences. Python, SQLite, pandas, Plotly, Streamlit. I defined the goals, scope and required features. An AI coding assistant, Claude Code, wrote the code and tests. Who did what"
-},
-{
-"title": "About",
-"url": "index.html#about",
-"text": "I transferred to UC San Diego from Mt. San Antonio College, where I was on the Dean's List and was vice president of the Chemistry Club. I expect to graduate in June 2028. I'm interested in the point where laboratory work meets data: whether a record matches what is on the shelf, how an error is found, and what software can do about it. My interests include pharmaceuticals, biotechnology, laboratory automation, data analytics, scientific software, computational biology and healthcare technology."
+"text": "A bottle is recorded as 10 mL and the shelf holds 8. LabTrace shows the difference, records why it happened, and keeps the old value. It is a working application that checks imported files, compares stock with physical counts and analyzes the differences. It runs on 10,500 generated test records, because real laboratory inventories are confidential. Python, SQLite, pandas, Plotly, Streamlit See the LabTrace case study"
 },
 {
 "title": "Experience",
@@ -22,7 +17,7 @@
 {
 "title": "Technical skills",
 "url": "index.html#skills",
-"text": "Laboratory From academic laboratory courses: micropipetting, centrifugation, PCR, gel electrophoresis, cell culture, microscopy, titration, sterile technique, solutions and dilutions, laboratory safety. Data analysis College statistics. Spreadsheet analysis in chemistry courses: averages, standard deviations, percent error and interpretation. Software Beginner. Directing an AI coding assistant from written requirements. Now learning Python, SQL and database design, with LabTrace as study material."
+"text": "Laboratory From academic laboratory courses: micropipetting, centrifugation, PCR, gel electrophoresis, cell culture, microscopy, titration, sterile technique, solutions and dilutions, laboratory safety. Data analysis College statistics. Spreadsheet analysis in chemistry courses: averages, standard deviations, percent error and interpretation. Software Beginner in Python, SQL and database design, learning through the two projects on this site."
 },
 {
 "title": "Education",
@@ -30,9 +25,14 @@
 "text": "2026 to 2028 University of California San Diego B.S. Molecular and Cell Biology, expected June 2028 2024 to 2026 Mt. San Antonio College Transfer pathway in life sciences and chemistry. Dean's List."
 },
 {
+"title": "About",
+"url": "index.html#about",
+"text": "I transferred to UC San Diego from Mt. San Antonio College, where I was on the Dean's List and was vice president of the Chemistry Club. I expect to graduate in June 2028. I'm interested in the point where laboratory work meets data: whether a record matches what is on the shelf, how an error is found, and what software can do about it. My interests include pharmaceuticals, biotechnology, laboratory automation, data analytics, scientific software, computational biology and healthcare technology."
+},
+{
 "title": "Questions",
 "url": "index.html#faq",
-"text": "Did you write the code yourself? No. I defined the goals, scope and required features, and Claude Code wrote the code and tests. I am a beginner programmer, and LabTrace is what I study from. Is any of the laboratory data real? No. Code generates every record. Nothing comes from an employer, a patient or a real laboratory. Could a laboratory use LabTrace? Not as it is. It has no logins or permissions and has not been validated. It demonstrates the ideas."
+"text": "Is the data real? The recall analysis uses real public records from the U.S. Food and Drug Administration. LabTrace uses generated test records, because real laboratory inventories are confidential. Nothing here comes from my employer. Can I check the recall numbers? Yes. The analysis page has the data file, the code and the steps to repeat it. Could a laboratory use LabTrace? Not as it is. It has no logins or permissions and has not been validated. It demonstrates the ideas."
 },
 {
 "title": "Contact",
@@ -40,9 +40,49 @@
 "text": "I am looking for a Summer 2027 internship, June 14 to September 17, anywhere in the United States. This form prepares a message on GitHub, where you can review it before posting. You need a GitHub account, and the message will be public , so leave out anything private."
 },
 {
+"title": "Software is behind one in five laboratory test recalls",
+"url": "recalls.html",
+"text": "An analysis of 1,858 real recall events for laboratory tests and instruments, from FDA records covering January 2015 to September 2026. 29% of identified causes are materials or components, the largest group 21% are software, about the same as the manufacturing process 2.4 years pass before half of recalls are closed"
+},
+{
+"title": "Why it matters",
+"url": "recalls.html#why",
+"text": "A clinical laboratory depends on analyzers, reagents and controls that other companies make. When one is recalled, the laboratory has to find the affected lots, stop using them and decide whether past results are still sound. Knowing what usually goes wrong shows where checking helps."
+},
+{
+"title": "What goes wrong",
+"url": "recalls.html#causes",
+"text": "Materials and components 29% Software 21% Manufacturing process 20% Device design 13% Labeling and packaging 11% People and use 3% No FDA authorization 3% Share of the 1,193 events with an identified cause. Bad or mixed-up materials lead. Software comes next, close to manufacturing process problems, and the ranges below overlap, so the order of those two could be chance. For a laboratory, this means a software update deserves the same attention as a new reagent lot. Show the numbers Cause Events Share 95% interval Materials and components 348 29.2% 26.7 to 31.8% Software 246 20.6% 18.4 to 23.0% Manufacturing process 234 19.6% 17.5 to 22.0% Device design 160 13.4% 11.6 to 15.5% Labeling and packaging 129 10.8% 9.2 to 12.7% People and use 39 3.3% 2.4 to 4.4% No FDA authorization 37 3.1% 2.3 to 4.2%"
+},
+{
+"title": "Is it getting worse?",
+"url": "recalls.html#time",
+"text": "Recall events started per quarter, with the average and 3-sigma limits. There is no steady rise. Quarters average 40 events, and only one, the third quarter of 2018 with 63, is above the upper limit. With 47 quarters, one unusual point is a reason to look closer, not proof that something changed. Show the numbers by year Year Events Cause identified Software Software share 2015 161 123 19 15% 2016 193 128 30 23% 2017 178 125 22 18% 2018 208 147 23 16% 2019 175 114 24 21% 2020 155 97 27 28% 2021 138 90 22 24% 2022 127 67 10 15% 2023 127 58 13 22% 2024 148 95 22 23% 2025 160 102 21 21% 2026 (to September) 88 47 13 28%"
+},
+{
+"title": "How long recalls stay open",
+"url": "recalls.html#closing",
+"text": "Share of recalls still open, by time since they began. 719 of the 1,858 events had no closing date yet. Averaging only the closed ones would make recalls look faster than they are, so this curve uses the Kaplan-Meier method, which counts open recalls for as long as they have been observed."
+},
+{
+"title": "Method",
+"url": "recalls.html#method",
+"text": "Counting: FDA lists each recalled product separately. The 3,581 product records here were combined into 1,858 events, so one recall of 40 products counts once. Scope: seven FDA specialties, including clinical chemistry, hematology and microbiology. 72 events for home-use products, such as insulin pumps and over-the-counter tests, were left out. Causes: FDA's cause labels were combined into seven groups. The full list is in the code."
+},
+{
+"title": "Limits",
+"url": "recalls.html#limits",
+"text": "665 events (36%) have no identified cause, mostly because the firm is still investigating. If those differ from the rest, the shares would change. These are counts, not rates. FDA does not publish how many devices are in use, so this cannot show which products or companies are riskier. Grouping causes is a judgment. A design fault in software counts as software here. The quarterly limits assume recalls happen independently. One company problem can cause several."
+},
+{
+"title": "Check it yourself",
+"url": "recalls.html#check",
+"text": "The analysis uses only Python's standard library. Its tests compare the methods with published reference values. git clone https://github.com/cobean33/cobean33.github.io.git cd cobean33.github.io python analysis/test_recalls.py python analysis/recalls.py Copy commands Download the data (CSV) Read the code Source: openFDA device recalls , updated by FDA on December 18, 2026. The FDA has not reviewed or endorsed this analysis."
+},
+{
 "title": "LabTrace: laboratory inventory and traceability",
 "url": "labtrace.html",
-"text": "A web application for finding laboratory items, checking stock against physical counts, and seeing every change made to a record. Python, SQLite, SQL, pandas, Plotly, Streamlit and pytest. All records are synthetic. I defined the project. Claude Code, an AI coding assistant, wrote the code and tests. Who did what Read the source on GitHub"
+"text": "A web application for finding laboratory items, checking stock against physical counts, and seeing every change made to a record. Python, SQLite, SQL, pandas, Plotly, Streamlit and pytest. All records are synthetic. Read the source on GitHub"
 },
 {
 "title": "The problem",
@@ -85,9 +125,9 @@
 "text": "Real user accounts with roles, a server database such as PostgreSQL for several people at once, and barcode scanning for counts."
 },
 {
-"title": "Who did what",
-"url": "labtrace.html#contributions",
-"text": "My part: I wrote the specification: the goals, scope, required features and limits, such as using synthetic data only and making no compliance claims. The AI's part: Claude Code, an AI coding assistant, designed the database and wrote the application, the tests, the documentation and this case study. It also ran the tests and measurements. I did not write the code myself. I am a beginner programmer, and this project is my study material for Python, SQL and database design."
+"title": "My role",
+"url": "labtrace.html#role",
+"text": "I set the goals, scope, required features and limits, such as using synthetic data only and making no compliance claims."
 },
 {
 "title": "Run it yourself",
@@ -133,6 +173,11 @@
 "title": "No warranty",
 "url": "terms.html",
 "text": "The site and LabTrace are provided as they are. I try to keep them accurate, but I do not guarantee that they are complete, available or free of errors."
+},
+{
+"title": "Recall analysis",
+"url": "terms.html",
+"text": "The recall analysis summarizes public FDA records. It is not medical or safety advice, and the FDA has not reviewed or endorsed it. For current recalls, use the FDA recalls page ."
 },
 {
 "title": "Names and links",

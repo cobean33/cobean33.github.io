@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://cobean33.github.io/images/social.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The record says 10 mL. The shelf says 8. Coby Velasquez, LabTrace case study.">
+<meta property="og:image:alt" content="Software is behind one in five laboratory test recalls. Coby Velasquez, analysis of FDA records.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14263d">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -38,7 +38,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="name" href="index.html">Coby Velasquez</a>
-  <nav id="menu" aria-label="Main"><ul><li><a href="#problem">Problem</a></li><li><a href="#design">Design</a></li><li><a href="#database">Database</a></li><li><a href="#results">Results</a></li><li><a href="#limitations">Limitations</a></li><li><a href="#contributions">Who did what</a></li><li class="small-only"><a href="index.html#contact">Contact</a></li></ul></nav>
+  <nav id="menu" aria-label="Main"><ul><li><a href="#problem">Problem</a></li><li><a href="#design">Design</a></li><li><a href="#database">Database</a></li><li><a href="#results">Results</a></li><li><a href="#limitations">Limitations</a></li><li><a href="#role">My role</a></li><li class="small-only"><a href="index.html#contact">Contact</a></li></ul></nav>
   <div class="tools">
     <button type="button" class="tool needs-js" data-search aria-label="Search this site" title="Search"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-search"/></svg></button>
     <button type="button" class="tool needs-js" data-theme-toggle aria-label="Dark mode" aria-pressed="false" title="Dark mode"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#i-theme"/></svg></button>
@@ -53,8 +53,6 @@
   <p>A web application for finding laboratory items, checking stock against physical counts, and
   seeing every change made to a record.</p>
   <p class="note">Python, SQLite, SQL, pandas, Plotly, Streamlit and pytest. All records are synthetic.</p>
-  <p class="note">I defined the project. Claude Code, an AI coding assistant, wrote the code and tests.
-  <a href="#contributions">Who did what</a></p>
   <p class="note"><a href="https://github.com/cobean33/labtrace" rel="noopener">Read the source on GitHub</a></p>
 </div>
 <picture><source media="(max-width: 560px)" srcset="images/dashboard-mobile.webp" width="390" height="844">
@@ -144,13 +142,9 @@ script used the application in Chrome from upload to export.</p>
 <p>Real user accounts with roles, a server database such as PostgreSQL for several people at once, and
 barcode scanning for counts.</p>
 
-<h2 id="contributions">Who did what</h2>
-<p><strong>My part:</strong> I wrote the specification: the goals, scope, required features and limits, such as
-using synthetic data only and making no compliance claims.</p>
-<p><strong>The AI's part:</strong> Claude Code, an AI coding assistant, designed the database and wrote the
-application, the tests, the documentation and this case study. It also ran the tests and measurements.</p>
-<p>I did not write the code myself. I am a beginner programmer, and this project is my study material for
-Python, SQL and database design.</p>
+<h2 id="role">My role</h2>
+<p>I set the goals, scope, required features and limits, such as using synthetic data only and making no compliance
+claims.</p>
 <h2 id="run">Run it yourself</h2>
 <p>You need Windows, Git and Python 3.14. The first start creates the synthetic data.</p>
 <div class="code"><pre id="run-code" tabindex="0"><code>git clone https://github.com/cobean33/labtrace.git
@@ -162,8 +156,7 @@ python -m venv .venv
 </article>
 </main>
 <footer><div class="wrap foot">
-  <p>Claude Code, an AI assistant, wrote this site from Coby Velasquez's requirements.<br>
-  Updated <time datetime="2026-12-22">December 22, 2026</time></p>
+  <p>Coby Velasquez<br>Updated <time datetime="2026-12-22">December 22, 2026</time></p>
   <ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li>
   <li><a href="https://github.com/cobean33/labtrace" rel="noopener">LabTrace source</a></li></ul>
 </div></footer>
